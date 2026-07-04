@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonaventure Mairura · AI Security Engineer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1a2639;
+      line-height: 1.6;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* ===== FULL-SCREEN LAYOUT ===== */
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      background: #0b1e33;
+      padding: 0.8rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar .brand {
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar .brand i {
+      color: #60a5fa;
+      margin-right: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 30px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-links a i {
+      margin-right: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-actions .btn-small {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-actions .btn-small:hover {
+      background: #1d4ed8;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0 2.5rem 0;
+      border-bottom: 1px solid #eef2f6;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-text {
+      flex: 2 1 300px;
+    }
+
+    .hero-text .badge {
+      display: inline-block;
+      background: #e0f0fe;
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+      color: #0b1e33;
+    }
+
+    .hero-text .title {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #2c3e5c;
+      margin-bottom: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-text .title i {
+      color: #2563eb;
+    }
+
+    .hero-text .location {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      color: #405473;
+      font-size: 0.95rem;
+      margin: 0.5rem 0 1.2rem 0;
+    }
+
+    .hero-text .location i {
+      margin-right: 0.3rem;
+      color: #2563eb;
+      width: 1rem;
+    }
+
+    .hero-image {
+      flex: 1 1 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-pic {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      display: block;
+      background: #e6edf5;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      margin-bottom: 2.8rem;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0b1e33;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title i {
+      color: #2563eb;
+      font-size: 1.6rem;
+      width: 2rem;
+    }
+
+    /* ===== CARDS ===== */
+    .summary p {
+      font-size: 1.05rem;
+      color: #1f334a;
+      max-width: 900px;
+      background: #f9fbfd;
+      padding: 1.5rem 2rem;
+      border-radius: 1.2rem;
+      border-left: 4px solid #2563eb;
+    }
+
+    .experience-item,
+    .project-item {
+      background: #f9fbfd;
+      padding: 1.25rem 1.8rem;
+      border-radius: 1.2rem;
+      margin-bottom: 1.2rem;
+      border-left: 4px solid #2563eb;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .experience-item:hover,
+    .project-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .exp-header,
+    .proj-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-header h3,
+    .proj-header h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0b1e33;
+    }
+
+    .exp-header .company,
+    .proj-header .tech {
+      font-weight: 500;
+      color: #2563eb;
+    }
+
+    .exp-header .date {
+      color: #5f7393;
+      font-size: 0.85rem;
+      background: #eef2f6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    .exp-desc ul {
+      list-style: none;
+      padding-left: 0.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .exp-desc li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .exp-desc li::before {
+      content: "▹";
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+      background: #f9fbfd;
+      padding: 1.5rem;
+      border-radius: 1.2rem;
+    }
+
+    .skill-tag {
+      background: white;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #dde4ef;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1f334a;
+    }
+
+    .skill-category {
+      width: 100%;
+      font-weight: 600;
+      color: #0b1e33;
+      margin-top: 0.5rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    .skill-category:first-of-type {
+      margin-top: 0;
+    }
+
+    .project-item .proj-desc {
+      margin-top: 0.4rem;
+      color: #1f334a;
+    }
+
+    .tech-stack {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+    }
+
+    .tech-stack span {
+      background: white;
+      border-radius: 30px;
+      padding: 0.1rem 1rem;
+      border: 1px solid #d0d9e8;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1f3a5e;
+    }
+
+    /* ===== CERTS / REFS ===== */
+    .certs-lang,
+    .refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      background: #f9fbfd;
+      padding: 1.2rem 1.8rem;
+      border-radius: 1.2rem;
+    }
+
+    .certs-lang div,
+    .ref-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .certs-lang strong,
+    .ref-item .name {
+      font-weight: 600;
+      color: #0b1e33;
+    }
+
+    .ref-item .role {
+      color: #405473;
+      font-size: 0.9rem;
+    }
+
+    .ref-item .phone {
+      color: #2563eb;
+      font-size: 0.9rem;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #0b1e33;
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #0b1e33;
+      border: 1.5px solid #d0d9e8;
+    }
+
+    .btn-outline:hover {
+      background: #f0f5ff;
+      border-color: #2563eb;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .socials a {
+      color: #2c3e5c;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+
+    .socials a:hover {
+      color: #2563eb;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1.2rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 0.2rem 0.8rem;
+      }
+
+      .nav-actions {
+        justify-content: center;
+        margin-top: 0.3rem;
+      }
+
+      .main-content {
+        padding: 1rem 1.2rem;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text .location {
+        justify-content: center;
+      }
+
+      .footer-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .exp-header,
+      .proj-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+      }
+
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar .brand {
+        font-size: 1rem;
+        text-align: center;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+      }
+
+      .nav-actions .btn-small {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.8rem;
+      }
+
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar">
+      <div class="brand">
+        <i class="fas fa-shield-halved"></i> B.Mairura
+      </div>
+      <ul class="nav-links">
+        <li><a href="#summary"><i class="fas fa-user"></i> About</a></li>
+        <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+        <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
+        <li><a href="#projects"><i class="fas fa-flask"></i> Projects</a></li>
+        <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="assets/docs/Bonaventure_CV.pdf" class="btn-small" download>
+          <i class="fas fa-download"></i> CV
+        </a>
+      </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- ===== HERO ===== -->
+      <div class="hero">
+        <div class="hero-text">
+          <div class="badge"><i class="fas fa-shield-alt" style="margin-right: 6px;"></i> AI Security · DevSecOps</div>
+          <h1>Bonaventure Mairura</h1>
+          <div class="title">
+            <i class="fas fa-robot"></i> AI Security Engineer
+            <span style="font-weight: 400; color: #5f7393; font-size: 0.9rem;">Cloud · GenAI · AWS</span>
+          </div>
+          <div class="location">
+            <span><i class="fas fa-map-pin"></i> Nairobi, Kenya</span>
+            <span><i class="fas fa-phone-alt"></i> +254 113761888</span>
+            <span><i class="fas fa-envelope"></i> mairurabonaji@gmail.com</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <!-- ===== PHOTO: place your image in assets/images/profile.jpg ===== -->
+          <img src="assets/images/profile.png" alt="Bonaventure Mairura" class="profile-pic" onerror="this.src='https://ui-avatars.com/api/?background=2563eb&color=fff&size=170&name=Bonaventure+Mairura'">
+        </div>
+      </div>
+
+      <!-- ===== SUMMARY ===== -->
+      <section id="summary">
+        <div class="section-title"><i class="fas fa-user-astronaut"></i> Professional Summary</div>
+        <p>Cybersecurity and Computer Science professional with strong expertise in AI security, cloud security, and secure software engineering. Experienced in AWS cloud technologies, identity and access management, and DevSecOps. Passionate about securing Generative AI systems, LLMs, and AI platforms through threat modeling, security reviews, and risk assessments. Deep knowledge of OWASP Top 10 for LLMs, SAIF, MCP, and Agentic AI security.</p>
+      </section>
+
+      <!-- ===== EXPERIENCE ===== -->
+      <section id="experience">
+        <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+
+        <div class="experience-item">
+          <div class="exp-header">
+            <h3>Program Manager – Cybersecurity Intern → Full-time</h3>
+            <span class="company">ROFAM TECH SERVICES LTD — Nakuru, Kenya</span>
+            <span class="date">2025</span>
+          </div>
+          <div class="exp-desc">
+            <ul>
+              <li>Managed SOC operations, incident response processes, and vulnerability management programs while rapidly upskilling in DevOps tooling.</li>
+              <li>Championed the adoption of DevSecOps practices across development teams, shifting security from a gatekeeping function to an enabler of velocity.</li>
+              <li>Performed advanced network traffic analysis with Wireshark, identified complex attack patterns (port scans, DDoS, C2 communications), and translated findings into automated detection rules.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <div class="exp-header">
+            <h3>Field Sales Agent (Part-Time) – Cybersecurity & IT Solutions</h3>
+            <span class="company">Eneza IT Solutions — Nakuru, Kenya</span>
+            <span class="date">2026</span>
+          </div>
+          <div class="exp-desc">
+            <ul>
+              <li>Drove adoption of security and DevOps solutions through technical demonstrations, ROI presentations, and tailored solution architecture for enterprise clients.</li>
+              <li>Built strong pipeline management and negotiation skills that later supported stakeholder alignment in large-scale DevSecOps transformations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section id="skills">
+        <div class="section-title"><i class="fas fa-code"></i> Technical Skills</div>
+        <div class="skills-grid">
+          <span class="skill-category"><i class="fas fa-brain" style="margin-right: 6px;"></i> AI & Generative AI</span>
+          <span class="skill-tag">Large Language Models (LLMs)</span>
+          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">AI Security</span>
+          <span class="skill-tag">AI Risk Assessment</span>
+          <span class="skill-tag">AI Governance</span>
+
+          <span class="skill-category"><i class="fas fa-shield-halved" style="margin-right: 6px;"></i> AI Security Frameworks</span>
+          <span class="skill-tag">OWASP Top 10 for LLM Applications</span>
+          <span class="skill-tag">OWASP Agentic AI Security</span>
+          <span class="skill-tag">Secure AI Framework (SAIF)</span>
+          <span class="skill-tag">Model Context Protocol (MCP)</span>
+          <span class="skill-tag">MCP-38</span>
+          <span class="skill-tag">A2A Architectures</span>
+
+          <span class="skill-category"><i class="fas fa-cloud" style="margin-right: 6px;"></i> Cloud Platforms & Security</span>
+          <span class="skill-tag">AWS (Bedrock, IAM, EC2, S3, CloudWatch)</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Cloud Security Architecture</span>
+          <span class="skill-tag">IAM & Least Privilege</span>
+          <span class="skill-tag">Encryption · Secrets Management</span>
+          <span class="skill-tag">Logging & Monitoring</span>
+
+          <span class="skill-category"><i class="fas fa-lock" style="margin-right: 6px;"></i> Application Security</span>
+          <span class="skill-tag">Security Reviews</span>
+          <span class="skill-tag">Threat Modeling</span>
+          <span class="skill-tag">Secure SDLC</span>
+          <span class="skill-tag">Vulnerability Assessment</span>
+          <span class="skill-tag">Secure Coding</span>
+
+          <span class="skill-category"><i class="fas fa-gears" style="margin-right: 6px;"></i> DevSecOps & Tools</span>
+          <span class="skill-tag">DevSecOps</span>
+          <span class="skill-tag">CI/CD Security</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Infrastructure as Code</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Go (Golang)</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Wazuh</span>
+          <span class="skill-tag">Elasticsearch</span>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section id="projects">
+        <div class="section-title"><i class="fas fa-flask"></i> Projects</div>
+
+        <div class="project-item">
+          <div class="proj-header">
+            <h3>AI-Powered SQL Injection Testing Platform</h3>
+            <span class="tech">Go · Python · AI/ML · SQL</span>
+          </div>
+          <div class="proj-desc">Designed and developed an AI-assisted platform for detecting and classifying SQL injection vulnerabilities using machine learning models. Implemented automated security testing and user-friendly result visualization.</div>
+          <div class="tech-stack"><span>AI/ML</span><span>Go</span><span>Python</span><span>Web Security</span></div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-header">
+            <h3>Cloud Security Monitoring Laboratory</h3>
+            <span class="tech">AWS · Wazuh · Elasticsearch</span>
+          </div>
+          <div class="proj-desc">Built an AWS-based cloud security lab integrating Wazuh, Elasticsearch, and monitoring tools for log analysis, threat detection, and security event correlation.</div>
+          <div class="tech-stack"><span>AWS</span><span>Wazuh</span><span>Elasticsearch</span><span>Threat Detection</span></div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-header">
+            <h3>DevSecOps Security Environment</h3>
+            <span class="tech">Docker · Git · CI/CD</span>
+          </div>
+          <div class="proj-desc">Implemented a secure development pipeline using Docker, Git, security scanning tools, and CI/CD security best practices.</div>
+          <div class="tech-stack"><span>Docker</span><span>Git</span><span>CI/CD</span><span>Security Scanning</span></div>
+        </div>
+      </section>
+
+      <!-- ===== EDUCATION ===== -->
+      <section id="education">
+        <div class="section-title"><i class="fas fa-graduation-cap"></i> Education & Credentials</div>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="background: #f9fbfd; padding: 1.2rem 1.8rem; border-radius: 1.2rem;">
+            <div><strong>Bachelor in Computer Security and Forensics</strong> – Kabarak University, Nakuru, Kenya</div>
+            <div style="color: #405473; font-size: 0.95rem;">Coursework: Designed systems that factor in real world cyber space security</div>
+          </div>
+          <div style="background: #f9fbfd; padding: 1.2rem 1.8rem; border-radius: 1.2rem;">
+            <div><strong>Diploma in Computer Science</strong> – United States International University – Africa, Kenya</div>
+            <div style="color: #405473; font-size: 0.95rem;">Graduated in Cloud and Network Security</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div class="section-title" style="margin-bottom: 0.6rem; font-size: 1.2rem;"><i class="fas fa-certificate"></i> Certifications (In Progress)</div>
+          <div class="certs-lang">
+            <div><strong>Microsoft Azure Security Engineer</strong> (AZ-500)</div>
+            <div><strong>Certified Kubernetes Security Specialist</strong> (CKS)</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div class="section-title" style="margin-bottom: 0.6rem; font-size: 1.2rem;"><i class="fas fa-language"></i> Languages</div>
+          <div class="certs-lang">
+            <div><strong>English</strong> Fluent</div>
+            <div><strong>Swahili</strong> Native</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== FOOTER ===== -->
+      <div class="footer-actions">
+        <div class="btn-group">
+          <a href="assets/docs/Bonaventure_CV.pdf" class="btn btn-primary" download>
+            <i class="fas fa-download"></i> Download CV
+          </a>
+          <a href="assets/docs/Bonaventure_CV.pdf" class="btn btn-outline" target="_blank">
+            <i class="fas fa-file-pdf"></i> View CV
+          </a>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/bonaventure-mairura-aa9b65255/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/bonaventure32" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="mailto:mairurabonaji@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app -->
+
+  <!-- smooth scroll for nav links -->
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
